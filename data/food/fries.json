@@ -1,0 +1,11 @@
+[
+  { "id": "sd1", "hasOptions": 0, "price": 0.70, "name": "فرنش فرايز", "desc": "بطاطا مقلية كلاسيكية.", "img": "images/food/fries/sd1.png" },
+  { "id": "sd2", "hasOptions": 0, "price": 1.35, "name": "ديبّرز", "desc": "بطاطا ديبّرز المخصصة للغموس.", "img": "images/food/fries/sd2.png" },
+  { "id": "sd3", "hasOptions": 0, "price": 1.50, "name": "كريس كت", "desc": "بطاطا كريس كت المقرمشة.", "img": "images/food/fries/sd3.png" },
+  { "id": "sd4", "hasOptions": 0, "price": 1.25, "name": "بطاطا ودجز", "desc": "أصابع بطاطا ودجز متبلة.", "img": "images/food/fries/sd4.png" },
+  { "id": "sd5", "hasOptions": 0, "price": 1.40, "name": "بطاطا كيرلي", "desc": "بطاطا كيرلي حلزونية مقرمشة.", "img": "images/food/fries/sd5.png" },
+  { "id": "sd6", "hasOptions": 0, "price": 1.10, "name": "هاش براون (3 حبات)", "desc": "3 قطع هاش براون مقرمشة.", "img": "images/food/fries/sd6.png" },
+  { "id": "sd7", "hasOptions": 0, "price": 1.75, "name": "أصابع موزاريلا (4 أصابع)", "desc": "4 أصابع جبنة موزاريلا مقرمشة.", "img": "images/food/fries/sd7.png" },
+  { "id": "sd8", "hasOptions": 0, "price": 1.00, "name": "حلقات بصل (4 حلقات)", "desc": "4 حلقات بصل مقرمشة.", "img": "images/food/fries/sd8.png" },
+  { "id": "sd9", "hasOptions": 0, "price": 1.75, "name": "كرات هالبينو (5 كرات)", "desc": "5 كرات هالبينو حارة ومحشوة بالجبنة.", "img": "images/food/fries/sd9.png" }
+]

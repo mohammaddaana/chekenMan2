@@ -1,0 +1,11 @@
+[
+  { "id": "sc1", "hasOptions": 0, "price": 1.00, "name": "تشكيلة 4 أنواع صوص", "desc": "اختيار 4 أنواع من الصوصات المفضلة.", "img": "images/food/sauces/sa1.png" },
+  { "id": "sc2", "hasOptions": 0, "price": 0.30, "name": "جبنة تشيدر", "desc": "صوص جبنة التشيدر السائلة.", "img": "images/food/sauces/sa2.png" },
+  { "id": "sc3", "hasOptions": 0, "price": 0.30, "name": "علبة مثومة", "desc": "صلصة الثوم الخاصة.", "img": "images/food/sauces/sa3.png" },
+  { "id": "sc4", "hasOptions": 0, "price": 0.30, "name": "سلطة كولسلو", "desc": "سلطة ملفوف وجزر بالمايونيز.", "img": "images/food/sauces/sa4.png" },
+  { "id": "sc5", "hasOptions": 0, "price": 0.30, "name": "سويت تشيلي صوص", "desc": "صوص حار حلو.", "img": "images/food/sauces/sa5.png" },
+  { "id": "sc6", "hasOptions": 0, "price": 0.30, "name": "باربيكيو صوص", "desc": "صوص مدخن مميز.", "img": "images/food/sauces/sa6.png" },
+  { "id": "sc7", "hasOptions": 0, "price": 0.30, "name": "كوكتيل صوص", "desc": "خلطة صوص كوكتيل الممتازة.", "img": "images/food/sauces/sa7.png" },
+  { "id": "sc8", "hasOptions": 0, "price": 0.30, "name": "رانتش صوص", "desc": "صوص الرانتش الغني.", "img": "images/food/sauces/sa8.png" },
+  { "id": "sc9", "hasOptions": 0, "price": 0.30, "name": "تشكن مان", "desc": "صوص تشكن مان المميز.", "img": "images/food/sauces/sa9.png" }
+]

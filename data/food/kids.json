@@ -1,0 +1,4 @@
+[
+  { "id": "kd1", "hasOptions": 0, "price": 2.25, "name": "وجبة أطفال: بروستد قطعتين", "desc": "1 كولسلو، 1 مثومة، 1 خبز، 1 بطاطا.", "img": "images/food/brosted/kids/kd1.png" },
+  { "id": "kd2", "hasOptions": 0, "price": 1.75, "name": "وجبة أطفال: تشيكن برغر", "desc": "صدر دجاج 100 غرام، خس، بندورة، مخلل، برجر صوص.", "img": "images/food/brosted/kids/kd2.png" }
+]

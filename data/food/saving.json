@@ -1,0 +1,11 @@
+[
+  { "id": "sav1", "hasOptions": 0, "price": 35.75, "name": "بروستد 32 + كرسبي 20", "desc": "12 كولسلو، 12 مثومة، 6 بطاطا، 11 خبز، ماتركس.", "img": "images/food/brosted/saving/sav1.png" },
+  { "id": "sav2", "hasOptions": 0, "price": 18.25, "name": "بروستد 12 + كرسبي 14", "desc": "6 كولسلو، 6 مثومة، 4 بطاطا، 7 خبز، ماتركس.", "img": "images/food/brosted/saving/sav1.png" },
+  { "id": "sav3", "hasOptions": 0, "price": 11.50, "name": "بروستد 8 + كرسبي 8", "desc": "4 كولسلو، 4 مثومة، 2 بطاطا، 5 خبز، ماتركس.", "img": "images/food/brosted/saving/sav2.png" },
+  { "id": "sav4", "hasOptions": 0, "price": 17.50, "name": "5 تشيكن برغر وجبات", "desc": "5 وجبات تشيكن برغر كاملة مع البطاطا والمشروب.", "img": "images/food/brosted/saving/sav4.png" },
+  { "id": "sav5", "hasOptions": 0, "price": 23.50, "name": "3 تشيكن برغر + بروستد 8 + كرسبي 12", "desc": "5 كولسلو، 5 مثومة، 4 بطاطا، 7 خبز، ماتركس.", "img": "images/food/brosted/saving/sav5.png" },
+  { "id": "wg1", "hasOptions": 0, "price": 2.75, "name": "أجنحة 10 قطع", "desc": "1 مثومة، 1 كولسلو، 2 خبز، 1 بطاطا (حار / عادي).", "img": "images/food/brosted/wg1-2.png" },
+  { "id": "wg2", "hasOptions": 0, "price": 5.00, "name": "أجنحة 20 قطعة", "desc": "2 مثومة، 2 كولسلو، 2 بطاطا، 3 خبز (حار / عادي).", "img": "images/food/brosted/wg1-2.png" },
+  { "id": "bl1", "hasOptions": 0, "price": 3.50, "name": "بونليس صحن كبير", "desc": "قطع دجاج بونليس بدون عظم مقرمشة (حار / عادي).", "img": "images/food/brosted/b1-2.png" },
+  { "id": "bl2", "hasOptions": 0, "price": 2.50, "name": "بونليس صحن صغير", "desc": "قطع دجاج بونليس بدون عظم مقرمشة (حار / عادي).", "img": "images/food/brosted/b1-2.png" }
+]

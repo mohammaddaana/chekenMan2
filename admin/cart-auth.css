@@ -1,0 +1,463 @@
+/* ==========================================================================
+   تشيكن مان — cart-auth.css (السلة + الحساب والتسجيل + الهامبرغر والتجاوب)
+   ========================================================================== */
+
+/* ملاحظة إصلاح: متغيرات الألوان (--maroon-dark, --gold ...) كانت معرّفة هنا
+   بنفس القيم الموجودة أصلاً في style.css (يُحمَّل قبل هذا الملف في كل صفحة)،
+   فتم حذف النسخة المكررة هنا والاعتماد على تعريف style.css الوحيد. */
+
+/* ملاحظة إصلاح مهمة: كان كل محتوى هذا الملف (الأقسام ١ إلى ٥) مكرر بالكامل
+   مرتين تحت بعض بنفس الملف. غير إنه تكرار زيادة، النسخة الثانية كانت فيها
+   فرق خطير: لون زر الحساب (.account-pill) كان محوّل من الذهبي الأساسي
+   rgba(212,175,55,.12) إلى أحمر rgba(255,0,0,.12) — وبما إن قاعدة الـ CSS
+   الأخيرة بالملف هي اللي تكسب، كان زر "تسجيل الدخول" فعلياً بيطلع بخلفية
+   حمراء بدل الذهبية المتناسقة مع باقي هوية الموقع. تم حذف النسخة المكررة
+   بالكامل والإبقاء على نسخة واحدة صحيحة وكاملة (بما فيها تفاصيل كانت
+   ناقصة بالنسخة المكررة زي .ci-info b و .ci-remove و .checkout-msg
+   و .points-hint و .points-display و .points-note). */
+
+/* ==========================================================================
+   1. الهيدر والإنفوجرافيك: زر الحساب وزر الهامبرغر (٣ شحطات)
+   ========================================================================== */
+
+/* زر الحساب داخل الهيدر (تسجيل دخول / اسم المستخدم + نقاطه) */
+.account-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(212, 175, 55, .12);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  cursor: pointer;
+}
+.account-pill:hover {
+  background: rgba(212, 175, 55, .2);
+}
+
+/* زر الهامبرغر (٣ شحطات) — يتحول إلى X عند الفتح */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--gold-bright);
+  transition: .25s ease;
+}
+.hamburger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+
+
+/* ==========================================================================
+   2. أزرار إضافة المنتجات للسلة (على كروت المنيو)
+   ========================================================================== */
+.mini-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--chili);
+  border: 1px solid var(--chili-dark);
+  border-radius: 8px;
+  padding: 7px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .15s ease, background .15s ease;
+}
+.mini-add:hover {
+  background: var(--chili-dark);
+  transform: translateY(-1px);
+}
+.mini-add.added {
+  background: #1a7a2e;
+  border-color: #125c20;
+}
+
+/* ==========================================================================
+   3. السلة العائمة (فقاعة الشاشة + اللوحة الجانبية للسلة)
+   ========================================================================== */
+
+/* الخلفية المعتمة عند فتح السلة أو الحساب */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 5, 4, .55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+  z-index: 110;
+}
+.overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* فقاعة السلة العائمة أسفل الشاشة */
+.cart-bubble {
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  z-index: 130;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--chili), var(--chili-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .4);
+  border: 2px solid var(--gold-bright);
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+.cart-bubble:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* شارة عدد المنتجات بالسلة */
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--gold-bright);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 11px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid var(--ink);
+}
+
+/* لوحة السلة المنبثقة */
+.cart-panel {
+  position: fixed;
+  z-index: 120;
+  left: 20px;
+  bottom: 96px;
+  width: 380px;
+  max-width: 92vw;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, .5);
+  max-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px) scale(.96);
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s ease;
+}
+.cart-panel.show {
+  transform: none;
+  opacity: 1;
+  pointer-events: all;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 2px dashed rgba(0, 0, 0, .15);
+}
+.panel-head h3 {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 900;
+  font-size: 17px;
+  color: var(--maroon-dark);
+}
+.panel-close {
+  background: var(--ink);
+  color: var(--gold-bright);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* قائمة عناصر السلة والتعديل */
+.cart-items {
+  overflow-y: auto;
+  padding: 12px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cart-empty {
+  font-size: 13.5px;
+  color: #7a6a58;
+  text-align: center;
+  padding: 30px 10px;
+}
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, .04);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.ci-info {
+  flex: 1;
+  min-width: 0;
+}
+.ci-info b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--maroon-dark);
+}
+.ci-info span {
+  font-size: 12px;
+  color: #7a6a58;
+}
+.ci-qty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.qty-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--maroon-dark);
+  background: transparent;
+  color: var(--maroon-dark);
+  font-weight: 900;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+.ci-qty span {
+  min-width: 16px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 13px;
+}
+.ci-remove {
+  background: none;
+  border: none;
+  color: var(--chili-dark);
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* الجزء السفلي للسلة وخروج الطلب */
+.cart-footer {
+  border-top: 2px dashed rgba(0, 0, 0, .15);
+  padding: 14px 18px 18px;
+  background: rgba(0, 0, 0, .02);
+}
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--maroon-dark);
+  margin-bottom: 8px;
+}
+.points-hint {
+  font-size: 12px;
+  color: var(--chili-dark);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.checkout-form input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, .2);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13.5px;
+  background: #fff;
+}
+.checkout-form input:read-only {
+  background: rgba(0, 0, 0, .06);
+}
+.checkout-msg {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  min-height: 16px;
+  color: #1a7a2e;
+}
+
+/* ==========================================================================
+   4. نافذة الحساب والتسجيل (تسجيل دخول / حساب جديد / عرض النقاط)
+   ========================================================================== */
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+  padding: 20px;
+}
+.auth-modal.show {
+  opacity: 1;
+  pointer-events: all;
+}
+.auth-box {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 26px 24px;
+  width: 100%;
+  max-width: 360px;
+  position: relative;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .5);
+}
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.auth-tab {
+  flex: 1;
+  padding: 9px;
+  border-radius: 8px;
+  border: 1px solid var(--maroon-dark);
+  background: transparent;
+  color: var(--maroon-dark);
+  font-weight: 800;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.auth-tab.active {
+  background: var(--maroon-dark);
+  color: var(--gold-bright);
+}
+.auth-form {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+.auth-form.active {
+  display: flex;
+}
+.auth-form input {
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, .2);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+}
+.auth-msg {
+  font-size: 12.5px;
+  color: var(--chili-dark);
+  font-weight: 700;
+  min-height: 16px;
+}
+.points-display {
+  font-family: 'Lalezar', sans-serif;
+  font-size: 34px;
+  color: var(--chili-dark);
+  text-align: center;
+  margin: 10px 0 4px;
+}
+.points-note {
+  font-size: 12.5px;
+  color: #7a6a58;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   5. الاستجابة للتطبيقات والشاشات الصغيرة (Mobile Responsiveness)
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* تفعيل زر الهامبرغر وتحويل القائمة الجانبية لقائمة منسدلة */
+  .hamburger {
+    display: flex;
+  }
+
+  .header-cta {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--maroon-dark);
+    border-bottom: 2px solid var(--gold);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease;
+    padding: 0 16px;
+  }
+  .header-cta.open {
+    max-height: 420px;
+    padding: 10px 16px 16px;
+  }
+  .header-cta a,
+  .header-cta .account-pill {
+    width: 100%;
+    justify-content: center;
+    margin: 4px 0;
+    text-align: center;
+  }
+
+  /* رفع السلة العائمة فوق الشريط السفلي بالهاتف كي لا تُغطى */
+  .cart-bubble {
+    width: 54px;
+    height: 54px;
+  }
+  .cart-panel {
+    bottom: 158px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px) scale(.96);
+    width: 94vw;
+  }
+  .cart-panel.show {
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+

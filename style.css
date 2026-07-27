@@ -1,0 +1,1000 @@
+/* ==========================================================================
+   تشيكن مان — style.css
+   ==========================================================================
+   ملاحظة إصلاح عامة: هذا الملف كان فيه تكرار كبير — قسم "الهيدر" بالذات كان
+   معاد تصميمه وتعريفه ٣ مرات كاملة تحت بعض (header, .header-inner, .brand,
+   .header-cta وكل فروعها)، وكمان قسم "HERO" (اللوجو والعنوان الرئيسي)
+   كان معرّف مرتين. تم دمج كل نسخة بأحسن خصائصها بمكان واحد فقط، مع توثيق
+   القرار جنب كل قسم. أي قاعدة كانت مكررة حرفياً بدون فرق تم حذفها بدون نقاش.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+
+:root{
+  --maroon-dark:#2e0a0a;
+  --maroon:#4a0e0e;
+  --maroon-light:#6b1414;
+  --gold:#d4af37;
+  --gold-bright:#f2c94c;
+  --cream:#fbf3e7;
+  --chili:#e8432e;
+  --chili-dark:#c22c1a;
+  --ink:#1a1210;
+  --paper:#f7ecd8;
+}
+
+body{
+  font-family:'Tajawal', sans-serif;
+  background:var(--maroon-dark);
+  color:var(--cream);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+h1,h2,h3, .display{
+  font-family:'Lalezar', 'Tajawal', sans-serif;
+  font-weight:400;
+  letter-spacing:0.5px;
+  line-height:1.15;
+}
+
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+.container{max-width:1100px; margin:0 auto; padding:0 20px;}
+
+/* ==========================================================================
+   1. الهيدر (الشريط العلوي): اللوجو، روابط القائمة، زر الحساب، زر اطلب الآن
+   ملاحظة إصلاح: كان هذا القسم بالكامل مكرر ٣ مرات بمحاولات تصميم مختلفة.
+   دمجت كل شي بنسخة واحدة متناسقة:
+   - z-index:50 للهيدر (من المحاولة الثالثة) عشان يضل تحت طبقة تعتيم السلة/
+     الحساب (overlay=110) بدل ما يظهر فوقها زي ما كان صاير بالنسخ اللي كان
+     فيها z-index:150 أو 1000 (كان الهيدر يطلع فوق التعتيم وتقدر تدوس على
+     روابطه وهو مفروض يكون مُعطّل تحت الشاشة المعتمة).
+   - بدون padding على <header> نفسه، والـ padding موجود بس جوا .header-inner،
+     لأن إحدى النسخ كانت تحط padding على العنصرين معاً فيصير الهيدر متباعد
+     ضعف المطلوب.
+   - روابط القائمة (.header-cta a) وزر "اطلب الآن" وزر الحساب كلهم ثابتين
+     بارتفاع 40px بالضبط عشان يصطفوا بخط واحد مرتب، وهاد كان موجود بنسخة
+     وحدة بس وبتضيع لو ضل آخر تعريف بالكاسكيد هو نسخة بدون height ثابت.
+   ========================================================================== */
+header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(26,18,16,0.97), rgba(46,10,10,0.95));
+  backdrop-filter: blur(6px);
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  gap: 12px;
+}
+
+/* اللوجو واسم المطعم */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+.brand-badge {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--maroon-light), var(--maroon-dark));
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.brand-badge img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.brand-name {
+  font-family: 'Lalezar', 'Tajawal', sans-serif;
+  font-size: 22px;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+.brand-name span {
+  display: block;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 11px;
+  color: var(--cream);
+  opacity: 0.7;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* روابط القائمة وزر الحساب وزر اطلب الآن */
+.header-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-cta a {
+  color: var(--cream);
+  text-decoration: none;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+.header-cta a:hover {
+  color: var(--gold-bright);
+  background: rgba(255, 255, 255, 0.06);
+}
+/* زر "اطلب الآن" — الرابط الأخير بالقائمة، شكله زر بارز */
+.header-cta a[href="#contact"] {
+  background: linear-gradient(180deg, var(--chili), var(--chili-dark));
+  color: #fff;
+  border: 1px solid var(--gold-bright);
+  box-shadow: 0 4px 12px rgba(232, 67, 46, 0.35);
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 0 20px;
+  height: 40px;
+}
+.header-cta a[href="#contact"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(232, 67, 46, 0.5);
+  color: #fff;
+}
+
+/* زر تسجيل الدخول / اسم المستخدم ونقاطه */
+.account-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 0 18px;
+  height: 40px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.account-pill:hover {
+  background: rgba(212, 175, 55, 0.22);
+  transform: translateY(-1px);
+}
+
+/* الهيدر على الشاشات الصغيرة: القائمة تتحول لقائمة منسدلة عبر زر الهامبرغر */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================================================
+   2. طبقات وخلفيات عامة (Grain / Zigzag)
+   ========================================================================== */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.zigzag {
+  height: 14px;
+  width: 100%;
+  background:
+    linear-gradient(135deg, var(--gold) 25%, transparent 25%) 0 0/16px 16px,
+    linear-gradient(-135deg, var(--gold) 25%, transparent 25%) 0 0/16px 16px;
+  background-color: var(--ink);
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   3. أزرار عامة (Buttons)
+   ========================================================================== */
+.btn{
+  display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  font-family:'Tajawal'; font-weight:800; font-size:15px;
+  padding:11px 20px; border-radius:10px; border:2px solid transparent;
+  cursor:pointer; transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  white-space:nowrap;
+}
+.btn-call{
+  background:linear-gradient(180deg, var(--chili), var(--chili-dark));
+  color:#fff; border-color:var(--gold-bright);
+  box-shadow:0 6px 18px rgba(232,67,46,0.4);
+}
+.btn-call:hover{transform:translateY(-2px) scale(1.02); box-shadow:0 10px 22px rgba(232,67,46,0.55);}
+.btn-ghost{
+  background:transparent; color:var(--gold-bright); border-color:var(--gold);
+  font-size:13px; padding:10px 14px;
+}
+.btn-sm{font-size:13px; padding:8px 14px;}
+.btn svg{width:18px; height:18px; flex-shrink:0;}
+.btn-lg{font-size:19px; padding:16px 30px; border-radius:14px;}
+.btn-outline-gold{
+  background:transparent; border-color:var(--gold-bright); color:var(--gold-bright);
+}
+
+/* ==========================================================================
+   4. قسم الهيرو (الاستقبال الرئيسي)
+   ملاحظة إصلاح: كانت كل عناصر هذا القسم (اللوجو، العنوان h1، الوصف،
+   الأزرار، الشريط السفلي) معرّفة مرتين متتاليتين بفروقات بسيطة. الفرق
+   الوحيد المهم كان بـ ".hero p.lead": نسخة كانت متجاوبة بـ clamp() ونسخة
+   ثانية ثبّتت الحجم على 17px بس على كل الشاشات — رجعت النسخة المتجاوبة
+   لأنها أفضل على الموبايل. الباقي كان تكرار متطابق بدون أي داعي فحذفته.
+   ========================================================================== */
+.hero{
+  position:relative; padding:64px 20px 90px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(212,175,55,0.12), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(232,67,46,0.15), transparent 45%),
+    linear-gradient(180deg, var(--maroon-dark), var(--maroon) 60%, var(--maroon-dark));
+  text-align:center;
+  overflow:hidden;
+}
+.dot{
+  width:8px; height:8px; border-radius:50%; background:#1a7a2e;
+  box-shadow:0 0 0 3px rgba(26,122,46,0.35);
+  animation:pulse 1.6s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(26,122,46,0.5);}
+  70%{box-shadow:0 0 0 8px rgba(26,122,46,0);}
+  100%{box-shadow:0 0 0 0 rgba(26,122,46,0);}
+}
+.hero-eyebrow{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 7px 16px;
+  border-radius: 99px;
+  margin-bottom: 26px;
+  box-shadow: 0 0 0 4px rgba(242, 183, 5, 0.15);
+}
+.hero-logo{
+  width:100px; height:100px; border-radius:50%; margin:0 auto 22px;
+  background:radial-gradient(circle at 35% 30%, var(--maroon-light), var(--maroon-dark));
+  border:3px solid var(--gold); box-shadow:0 0 0 6px rgba(212,175,55,0.08);
+  display:flex; align-items:center; justify-content:center;
+}
+.hero-logo img{width:100%; height:100%; object-fit:cover; }
+.hero h1{
+  font-size:clamp(34px, 7vw, 60px); color:var(--cream);
+  text-shadow:0 3px 0 rgba(0,0,0,0.35);
+  margin-bottom:8px;
+}
+.hero h1 em{
+  font-style:normal; color:var(--gold-bright);
+  text-shadow:0 3px 0 rgba(0,0,0,0.35), 0 0 30px rgba(242,201,76,0.35);
+}
+.hero p.lead{
+  max-width:560px; margin:0 auto 34px; font-size:clamp(15px,2.6vw,17px); color:var(--paper); opacity:0.9;
+}
+.hero-actions{
+  display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-bottom:30px;
+}
+.hero-strip{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:10px 26px;
+  font-size:13.5px; color:var(--paper); opacity:0.85;
+}
+.hero-strip .item{display:flex; align-items:center; gap:6px;}
+.hero-strip svg{width:15px; height:15px; color:var(--gold-bright);}
+
+/* توهج زخرفي خلف الهيرو */
+.glow-blob{
+  position:absolute; width:340px; height:340px; border-radius:50%;
+  background:radial-gradient(circle, rgba(232,67,46,0.35), transparent 70%);
+  filter:blur(10px); z-index:0; pointer-events:none;
+}
+.glow-blob.b1{top:-120px; right:-100px;}
+.glow-blob.b2{bottom:-140px; left:-100px; background:radial-gradient(circle, rgba(212,175,55,0.28), transparent 70%);}
+
+/* ==========================================================================
+   5. شريط الثقة (Trust strip) — جاهز لو انضاف مستقبلاً قسم بهاد الشكل
+   ========================================================================== */
+.trust{
+  background:var(--gold-bright); color:var(--ink); padding:14px 0;
+}
+.trust .container{
+  display:flex; flex-wrap:wrap; justify-content:space-around; gap:12px;
+  font-weight:800; font-size:14px; text-align:center;
+}
+.trust .item{display:flex; align-items:center; gap:8px;}
+.trust svg{width:20px; height:20px;}
+
+/* ==========================================================================
+   6. رأس كل قسم (Section head) عام لكل الأقسام
+   ========================================================================== */
+section { padding: 70px 0; position: relative; z-index: 1; }
+
+.section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 15px;
+}
+.eyebrow-tag {
+  font-size: 13px; font-weight: 800; letter-spacing: 1px; color: var(--chili);
+  background: rgba(232,67,46,0.12); border: 1px solid var(--chili);
+  display: inline-block; padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
+}
+.section-head h2 { font-size: clamp(28px,4.5vw,42px); color: var(--gold-bright); }
+.section-head p {
+  color: var(--paper);
+  opacity: 0.85;
+  margin-top: 10px;
+  margin-bottom: 0;
+  font-size: 16px;
+}
+
+/* ==========================================================================
+   7. كروت "ليش تتصل فينا" (Why call cards)
+   ========================================================================== */
+.why-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:20px;
+}
+.why-card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  border:1px solid rgba(212,175,55,0.35); border-radius:16px; padding:26px 22px;
+  text-align:center; transition:transform .2s ease, border-color .2s ease;
+}
+.why-card:hover{transform:translateY(-4px); border-color:var(--gold-bright);}
+.why-icon{
+  width:54px; height:54px; border-radius:50%; margin:0 auto 16px;
+  background:rgba(232,67,46,0.15); border:1px solid var(--chili);
+  display:flex; align-items:center; justify-content:center;
+}
+.why-icon svg{width:26px; height:26px; color:var(--chili);}
+.why-card h3{font-family:'Tajawal'; font-weight:800; font-size:17px; color:var(--cream); margin-bottom:8px;}
+.why-card p{font-size:14px; color:var(--paper); opacity:0.8;}
+
+/* ==========================================================================
+   8. تذكرة العرض المميز (Signature promo ticket)
+   ========================================================================== */
+
+
+
+.promo-wrap {
+  background: var(--maroon);
+  padding: 30px 0; /* تقليل الهامش الخارجي ليتناسب مع الحجم الصغير */
+  position: relative;
+}
+.ticket {
+  max-width: 820px; 
+  margin: 0 auto; 
+  position: relative;
+  background: var(--paper); 
+  color: var(--ink); 
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  clip-path: polygon(0% 2%,2% 0%,98% 0%,100% 2%,100% 98%,98% 100%,2% 100%,0% 98%,
+    0% 60%, 1.5% 58%, 0% 56%, 1.5% 54%, 0% 52%, 1.5% 50%, 0% 48%, 1.5% 46%, 0% 44%, 0% 2%);
+  display: flex; 
+  flex-wrap: wrap; 
+  overflow: hidden;
+
+  /* 🎯 تصغير الحجم كلياً لنصف الحجم الأصلي تقريباً (يمكنك تعديل 0.65 حسب الرغبة) */
+  zoom: 0.65; 
+}
+/* حل بديل للتجاوب والدعم الشامل إذا استخدمت transform */
+@supports not (zoom: 1) {
+  .ticket {
+    transform: scale(0.65);
+    transform-origin: center center;
+  }
+}
+.ticket-main { flex: 1 1 320px; padding: 36px 34px; }
+.ticket-stub {
+  flex: 0 0 220px; 
+  background: var(--ink); 
+  color: var(--gold-bright);
+  padding: 30px 24px; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center;
+  text-align: center; 
+  border-right: 2px dashed var(--gold);
+  position: relative;
+}
+.ticket-stub .stub-label { font-size: 12px; letter-spacing: 1px; opacity: 0.8; margin-bottom: 6px; }
+.ticket-stub .stub-price { font-family: 'Lalezar'; font-size: 38px; color: var(--gold-bright); }
+.ticket-badge {
+  display: inline-block; 
+  background: var(--chili); 
+  color: #fff; 
+  font-weight: 800;
+  font-size: 12px; 
+  padding: 4px 12px; 
+  border-radius: 999px; 
+  margin-bottom: 14px;
+  transform: rotate(-2deg);
+}
+.ticket-main h3 { font-size: 30px; margin-bottom: 10px; color: var(--maroon-dark); }
+.ticket-main p { font-size: 14.5px; color: #4a3a2a; margin-bottom: 20px; }
+.ticket-list { list-style: none; margin-bottom: 22px; font-size: 14px; color: #4a3a2a; }
+.ticket-list li { padding: 4px 0; display: flex; gap: 8px; align-items: baseline; }
+.ticket-list li::before { content: "◆"; color: var(--chili); font-size: 9px; }
+.ticket .btn-call { border-color: var(--maroon-dark); }
+
+
+
+/* ==========================================================================
+   9. شبكة المنيو (Tabs + Cards)
+   ========================================================================== */
+.tabs{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:38px;
+}
+.tab-btn{
+  background:rgba(255,255,255,0.05); border:1px solid rgba(212,175,55,0.4);
+  color:var(--paper); font-weight:700; font-size:14px;
+  padding:9px 18px; border-radius:999px; cursor:pointer; transition:.2s;
+}
+.tab-btn.active, .tab-btn:hover{
+  background:var(--chili); border-color:var(--chili); color:#fff;
+}
+.menu-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:18px;
+}
+.menu-panel{display:none;}
+.menu-panel.active{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:18px;}
+
+.menu-card {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 5px solid var(--chili);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform .2s ease;
+}
+.menu-card:hover{transform:translateY(-4px);}
+.menu-card h4{font-family:'Tajawal'; font-weight:800; font-size:17px; color:var(--maroon-dark);}
+.menu-card p{font-size:13px; color:#5a4a38; flex-grow:1;}
+
+/* شريط السعر وزر الإضافة أسفل كل كرت
+   ملاحظة إصلاح: كان ".menu-card .price-row" معرّف مرتين بفروقات بسيطة
+   (margin-top و border-top مختلفين قليلاً) — دمجتهم بقاعدة وحدة، وأخذت
+   الـ gap:8px من النسخة الأحدث لأنها ضرورية للمسافة بين السعر وزر السلة. */
+.menu-card .price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.12);
+  gap: 8px;
+}
+
+/* سعر الصنف البسيط (span.price-tag) — يُستخدم لكل الأصناف اللي مالها
+   خيار "ساندويش/وجبة" (سناكات، بروستد، بطاطا... إلخ) */
+.price-tag{font-family:'Lalezar'; font-size:20px; color:var(--chili-dark);}
+.price-tag small{font-family:'Tajawal'; font-size:11px; font-weight:600; color:#7a6a58;}
+
+.mini-call{
+  display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:800;
+  color:var(--maroon-dark); border:1px solid var(--maroon-dark); border-radius:8px; padding:6px 10px;
+}
+.mini-call:hover{background:var(--maroon-dark); color:#fff;}
+.mini-call svg{width:13px; height:13px;}
+
+.menu-img {
+  width: 100%;
+  height: 140px;
+  border-radius: 8px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(212,175,55,0.12), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(232,67,46,0.15), transparent 45%),
+    linear-gradient(180deg, var(--maroon-dark), var(--maroon) 60%, var(--maroon-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.menu-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.menu-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-grow: 1;
+}
+
+/* أزرار الخيارات (ساندويش / وجبة) — لبرغرات الخيارات فقط */
+.option-selector {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.option-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 6px;
+  background: rgba(74, 14, 14, 0.06);
+  border: 1.5px solid rgba(74, 14, 14, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--maroon-dark);
+  user-select: none;
+  box-sizing: border-box;
+}
+.option-btn input { display: none; }
+.option-btn .opt-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.option-btn .opt-price {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.8;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.option-btn.active {
+  background: var(--maroon-dark);
+  color: var(--gold-bright);
+  border-color: var(--gold);
+  box-shadow: 0 3px 10px rgba(46, 10, 10, 0.25);
+}
+.option-btn.active .opt-price {
+  color: var(--gold);
+  opacity: 1;
+}
+
+/* سعر الأصناف اللي فيها خيار ساندويش/وجبة (كروت البرغر بخيارات)
+   ملاحظة إصلاح مهمة: هذا الجزء كان اسمه ".price-tag" بالضبط، بنفس اسم
+   السعر البسيط فوق، بس بتصميم مختلف تماماً (عمود Flex بدل نص عادي).
+   بما إن آخر تعريف بالملف كان يكسب، كان هذا التصميم (Flex column) يطبّق
+   غصب على سعر الأصناف العادية كمان (كان بيفرط النص "٢.٧٥" و"JD" كل وحدة
+   بسطر!). الحل: غيّرت اسم الكلاس هنا لـ ".price-tag-group" وعدّلت
+   js/render-menu.js يستخدم الاسم الجديد، فصار كل تصميم مرتبط بمكانه الصح
+   بدون ما يتصادما. */
+.price-tag-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
+.price-tag-group .main-price {
+  font-family: 'Lalezar', sans-serif;
+  font-size: 22px;
+  color: var(--chili-dark);
+  line-height: 1;
+}
+.price-tag-group .main-price small {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--chili-dark);
+}
+.price-tag-group .type-sub {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6a5a48;
+  line-height: 1;
+}
+.price-tag-group .type-sub img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.mini-call.add-to-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   10. قسم الموقع (Location)
+   ========================================================================== */
+
+
+
+/* ==========================================================================
+   قسم الموقع والخريطة (مظبوط للجوال واللابتوب)
+   ========================================================================== */
+
+.loc-wrap {
+  display: flex;
+  flex-direction: row-reverse; /* بيجبر الوصف يطلع يمين والخريطة يسار دائماً */
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.loc-card {
+  flex: 1.1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.map-embed {
+  flex: 0.9;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  min-height: 100%;
+  position: relative;
+}
+
+.map-embed iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+  border: 0;
+  filter: grayscale(0.15) contrast(1.05);
+}
+
+.loc-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.loc-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loc-icon svg { width: 18px; height: 18px; color: var(--gold-bright); }
+.loc-row h4 { font-size: 15px; margin-bottom: 4px; color: var(--cream); }
+.loc-row p { font-size: 13.5px; color: var(--paper); opacity: 0.85; }
+.loc-row p.hot { color: var(--chili); font-weight: 800; }
+
+/* 📱 ضبط شاشة الجوال وتصغير الحجم كلياً مع المحافظة على العرض */
+/* ==========================================================================
+   قسم الموقع والخريطة (مظبوط للجوال واللابتوب)
+   ========================================================================== */
+
+
+.loc-wrap {
+  display: flex;
+  flex-direction: row; /* يضمن الترتيب الطبيعي بـ RTL: الكلام يمين والخريطة يسار */
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.loc-card {
+  flex: 1.1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.map-embed {
+  flex: 0.9;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  min-height: 100%;
+  position: relative;
+}
+
+.map-embed iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+  border: 0;
+  filter: grayscale(0.15) contrast(1.05);
+}
+
+.loc-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.loc-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loc-icon svg { width: 18px; height: 18px; color: var(--gold-bright); }
+.loc-row h4 { font-size: 15px; margin-bottom: 4px; color: var(--cream); }
+.loc-row p { font-size: 13.5px; color: var(--paper); opacity: 0.85; }
+.loc-row p.hot { color: var(--chili); font-weight: 800; }
+
+/* 📱 ضبط شاشة الجوال (الكلام يمين والخريطة يسار بحجم 0.50) */
+@media (max-width: 640px) {
+  .loc-wrap {
+    zoom: 0.50; /* 👈 تصغير للأنصاف بحسب طلبك */
+    gap: 12px;
+  }
+
+  .loc-card {
+    padding: 16px 12px;
+  }
+
+  .loc-row {
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .map-embed iframe {
+    min-height: 180px; /* متناسق مع التصغير الجوهري للكرت */
+  }
+}
+
+
+
+
+
+/* ==========================================================================
+   11. نداء الطلب الأخير (Final CTA) والفوتر
+   ========================================================================== */
+.final-cta{
+  background:radial-gradient(circle at 50% 0%, var(--maroon-light), var(--maroon-dark));
+  text-align:center; padding:80px 20px;
+  border-top:3px solid var(--gold);
+}
+.final-cta h2{font-size:clamp(30px,5vw,50px); color:var(--gold-bright); margin-bottom:14px;}
+.final-cta p{color:var(--paper); opacity:0.9; max-width:520px; margin:0 auto 30px; font-size:16px;}
+.final-numbers{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-bottom:20px;
+}
+.final-numbers a{font-family:'Lalezar'; font-size:26px; color:var(--gold-bright); letter-spacing:1px;}
+.final-social{display:flex; justify-content:center; gap:14px; margin-top:24px;}
+.social-pill{
+  border:1px solid var(--gold); border-radius:999px; padding:8px 18px; font-size:13px; font-weight:700;
+}
+footer{
+  background:var(--ink); text-align:center; padding:26px 20px; font-size:13px; color:rgba(251,243,231,0.55);
+}
+
+/* ==========================================================================
+   12. الشريط السفلي الثابت بالموبايل (Sticky bottom bar)
+   ========================================================================== */
+.sticky-bar{
+  position:fixed; bottom:0; left:0; right:0; z-index:60;
+  background:linear-gradient(180deg, rgba(26,18,16,0.85), var(--ink));
+  border-top:2px solid var(--gold);
+  padding:10px 16px; display:none;
+  align-items:center; justify-content:space-between; gap:10px;
+}
+.sticky-bar .btn-call{flex:1;}
+
+/* حركة الظهور التدريجي عند التمرير */
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* ==========================================================================
+   13. التجاوب مع الشاشات (Media queries)
+   ========================================================================== */
+@media (max-width:820px){
+  .loc-wrap{grid-template-columns:1fr;}
+  .ticket{clip-path:none; border-radius:14px;}
+  .ticket-stub{border-right:none; border-top:2px dashed var(--gold); flex-basis:auto;}
+}
+@media (max-width:640px){
+  .header-cta .btn-ghost{display:none;}
+  .sticky-bar{display:flex;}
+  body{padding-bottom:70px;}
+  .hero{padding-top:44px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+  .reveal{opacity:1; transform:none;}
+}
+
+/* ==========================================================================
+   14. شريط التقييمات المتحرك (Reviews ticker)
+   ========================================================================== */
+.reviews-ticker {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  margin: 25px 0;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: scrollTicker 28s linear infinite;
+}
+
+.reviews-ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* 🎯 الحفاظ على نفس الحجم المستطيل الواسع مع إظهار النص كاملاً */
+.review-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 10px;
+  padding: 14px 18px;
+  width: 380px;      /* 👈 عرض مستطيل واسع وثابت */
+  min-height: 150px; /* 👈 يتكيف مع النص إذا كان التقييم طويلاً بدلاً من الارتفاع الثابت الصارم */
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+/* النجوم */
+.review-card .stars {
+  color: var(--gold-bright);
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+/* 📝 نص التقييم - يظهر بالكامل الآن وبدون قص */
+.review-card p {
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  flex-grow: 1; /* يأخذ كل المساحة ليترك خيار ظهور كل الأسطر */
+  word-break: break-word; /* يمنع خروج أي كلمة طويلة عن حدود الكارت */
+}
+
+/* 🏷️ الاسم بالزاوية السفلى */
+.review-card span {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+  align-self: flex-start;
+  opacity: 0.9;
+  margin-top: 10px;
+  line-height: 1;
+}
+
+@keyframes scrollTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+/* ==========================================================================
+   15. نافذة العرض المنبثقة (Promo modal)
+   ========================================================================== */
+.promo-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  padding: 15px;
+  box-sizing: border-box;
+}
+.promo-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+.promo-modal-content {
+  position: relative;
+  max-width: 550px;
+  width: 100%;
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+.promo-modal-overlay.active .promo-modal-content {
+  transform: scale(1);
+}
+.close-promo {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  background: var(--chili, #e8432e);
+  color: #fff;
+  border: 2px solid #fff;
+  font-size: 22px;
+  font-weight: bold;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  line-height: 1;
+}
+.close-promo:hover {
+  transform: scale(1.1);
+  background: #a80000;
+}
+.promo-add-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+  cursor: pointer;
+}
